@@ -1,17 +1,18 @@
 
 import { useState } from 'react';
+import QuizEngine from './components/QuizEngine';
 
 type Tab = 'Accueil' | 'Jouer' | 'Défis' | 'Classement' | 'Profil';
 
 const categories = [
-  { name: 'Culture ivoirienne', emoji: '🇨🇮', color: '#FFF0D9', questions: '100 questions' },
-  { name: 'Nouchi', emoji: '🗣️', color: '#E9F7E9', questions: '100 questions' },
-  { name: 'Musique', emoji: '🎵', color: '#F3EAFE', questions: '100 questions' },
-  { name: 'Football', emoji: '⚽', color: '#E5F2FF', questions: '100 questions' },
-  { name: 'Histoire', emoji: '📚', color: '#FFF0E8', questions: '100 questions' },
-  { name: 'Gastronomie', emoji: '🍲', color: '#FCE8EF', questions: '100 questions' },
-  { name: 'Généralités', emoji: '🧠', color: '#E8F5F5', questions: '100 questions' },
-  { name: 'Humour', emoji: '😂', color: '#FFF5D9', questions: '100 questions' },
+  { name: 'Culture ivoirienne', emoji: '🇨🇮', color: '#FFF0D9' },
+  { name: 'Nouchi', emoji: '🗣️', color: '#E9F7E9' },
+  { name: 'Musique', emoji: '🎵', color: '#F3EAFE' },
+  { name: 'Football', emoji: '⚽', color: '#E5F2FF' },
+  { name: 'Histoire', emoji: '📚', color: '#FFF0E8' },
+  { name: 'Gastronomie', emoji: '🍲', color: '#FCE8EF' },
+  { name: 'Généralités', emoji: '🧠', color: '#E8F5F5' },
+  { name: 'Humour', emoji: '😂', color: '#FFF5D9' },
 ];
 
 const navigation: { name: Tab; icon: string }[] = [
@@ -25,52 +26,49 @@ const navigation: { name: Tab; icon: string }[] = [
 function App() {
   const [activeTab, setActiveTab] = useState<Tab>('Accueil');
   const [selectedCategory, setSelectedCategory] = useState('');
-  const [message, setMessage] = useState('');
+  const [playing, setPlaying] = useState(false);
 
-  function startGame(category?: string) {
-    if (category) {
-      setSelectedCategory(category);
-      setMessage(`La catégorie ${category} est sélectionnée. Les questions arrivent bientôt !`);
-    } else {
-      setMessage('Choisis une catégorie pour commencer à jouer !');
-    }
-    setActiveTab('Jouer');
+  function startGame(category: string) {
+    setSelectedCategory(category);
+    setPlaying(true);
+  }
+
+  if (playing) {
+    return (
+      <main className="app">
+        <QuizEngine
+          category={selectedCategory}
+          onExit={() => {
+            setPlaying(false);
+            setActiveTab('Jouer');
+          }}
+        />
+      </main>
+    );
   }
 
   function renderContent() {
     if (activeTab === 'Jouer') {
       return (
         <section className="content-section">
-          <h2>🎮 À toi de jouer !</h2>
+          <h2>🎮 Choisis ta catégorie</h2>
           <p className="section-description">
-            Choisis une catégorie et montre ce que tu connais !
+            Sélectionne un thème pour commencer ton quiz.
           </p>
-
-          {selectedCategory && (
-            <div className="selection-message">
-              Catégorie sélectionnée : <strong>{selectedCategory}</strong>
-            </div>
-          )}
-
           <div className="category-grid">
             {categories.map((category) => (
               <button
                 className="category-card"
                 key={category.name}
                 style={{ backgroundColor: category.color }}
-                onClick={() => {
-                  setSelectedCategory(category.name);
-                  setMessage(`${category.name} : bientôt disponible !`);
-                }}
+                onClick={() => startGame(category.name)}
               >
                 <span className="category-emoji">{category.emoji}</span>
                 <strong>{category.name}</strong>
-                <small>{category.questions}</small>
+                <small>Découvrir les questions</small>
               </button>
             ))}
           </div>
-
-          {message && <p className="feedback-message">{message}</p>}
         </section>
       );
     }
@@ -80,7 +78,7 @@ function App() {
         <section className="content-section">
           <h2>🏆 Défis quotidiens</h2>
           <p className="section-description">
-            Relève les défis et gagne de l'expérience !
+            Relève les défis et gagne de l'expérience.
           </p>
           <div className="feature-card">
             <span className="feature-emoji">🔥</span>
@@ -98,9 +96,6 @@ function App() {
               <small>Récompense : 30 pièces</small>
             </div>
           </div>
-          <p className="feedback-message">
-            Les défis seront activés avec le système de jeu.
-          </p>
         </section>
       );
     }
@@ -110,25 +105,22 @@ function App() {
         <section className="content-section">
           <h2>🥇 Classement</h2>
           <p className="section-description">
-            Les meilleurs joueurs de TU CONNAIS PAS !
+            Les meilleurs joueurs de la communauté.
           </p>
           <div className="feature-card">
             <span className="feature-emoji">🥇</span>
             <div>
-              <strong>1. Classement général</strong>
-              <p>Les meilleurs joueurs de la communauté.</p>
+              <strong>Classement général</strong>
+              <p>Les joueurs seront classés selon leur XP.</p>
             </div>
           </div>
           <div className="feature-card">
             <span className="feature-emoji">🔥</span>
             <div>
-              <strong>2. Classement hebdomadaire</strong>
+              <strong>Classement hebdomadaire</strong>
               <p>Les joueurs les plus actifs de la semaine.</p>
             </div>
           </div>
-          <p className="feedback-message">
-            Le classement sera connecté aux comptes des joueurs.
-          </p>
         </section>
       );
     }
@@ -147,9 +139,6 @@ function App() {
               <div><strong>0</strong><small>XP</small></div>
             </div>
           </div>
-          <p className="feedback-message">
-            La création de compte et la personnalisation du profil arrivent ensuite.
-          </p>
         </section>
       );
     }
@@ -163,7 +152,10 @@ function App() {
             Tu crois tout connaître ? On va vérifier !
             Prépare-toi à relever les défis.
           </p>
-          <button className="play-button" onClick={() => startGame()}>
+          <button
+            className="play-button"
+            onClick={() => setActiveTab('Jouer')}
+          >
             Jouer maintenant <span>→</span>
           </button>
         </section>
@@ -180,7 +172,10 @@ function App() {
               <span className="daily-label">TON OBJECTIF</span>
               <h3>Es-tu un vrai connaisseur ?</h3>
               <p>Réponds à 10 questions et relève le défi !</p>
-              <button className="small-play-button" onClick={() => startGame()}>
+              <button
+                className="small-play-button"
+                onClick={() => setActiveTab('Jouer')}
+              >
                 Relever le défi
               </button>
             </div>
@@ -205,25 +200,9 @@ function App() {
               >
                 <span className="category-emoji">{category.emoji}</span>
                 <strong>{category.name}</strong>
-                <small>{category.questions}</small>
+                <small>Découvrir les questions</small>
               </button>
             ))}
-          </div>
-        </section>
-
-        <section className="content-section">
-          <div className="section-heading">
-            <h2>🏅 Classement</h2>
-            <span className="section-link" onClick={() => setActiveTab('Classement')}>
-              Voir tout
-            </span>
-          </div>
-          <div className="feature-card">
-            <span className="feature-emoji">🌟</span>
-            <div>
-              <strong>Ta place dans la communauté</strong>
-              <p>Joue pour gagner de l'XP et progresser.</p>
-            </div>
           </div>
         </section>
       </>
@@ -269,10 +248,7 @@ function App() {
           <button
             key={item.name}
             className={`nav-item ${activeTab === item.name ? 'active' : ''}`}
-            onClick={() => {
-              setActiveTab(item.name);
-              setMessage('');
-            }}
+            onClick={() => setActiveTab(item.name)}
           >
             <span>{item.icon}</span>
             <small>{item.name}</small>
