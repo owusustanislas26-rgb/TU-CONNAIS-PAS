@@ -1,5 +1,3 @@
 
 User-agent: *
 Allow: /
-
-Sitemap: https://owusustanislas26-rgb.github.io/TU-CONNAIS-PAS-/sitemap.xml
