@@ -1,0 +1,20 @@
+
+{
+  "id": "/",
+  "name": "TU CONNAIS PAS !",
+  "short_name": "TU CONNAIS PAS",
+  "description": "Tu crois tout connaître ? On va vérifier !",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8F9FA",
+  "theme_color": "#F28C28",
+  "categories": [
+    "games",
+    "entertainment",
+    "education"
+  ],
+  "icons": []
+}
