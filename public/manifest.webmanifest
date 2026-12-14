@@ -1,12 +1,12 @@
 
 {
-  "id": "/",
+  "id": "/TU-CONNAIS-PAS-/",
   "name": "TU CONNAIS PAS !",
   "short_name": "TU CONNAIS PAS",
   "description": "Tu crois tout connaître ? On va vérifier !",
   "lang": "fr",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "/TU-CONNAIS-PAS-/",
+  "scope": "/TU-CONNAIS-PAS-/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#F8F9FA",
