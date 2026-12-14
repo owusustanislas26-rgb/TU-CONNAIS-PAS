@@ -1,0 +1,164 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  font-family: 'Nunito', sans-serif;
+  color: #252525;
+  background: #f8f9fa;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --orange: #f28c28;
+  --green: #159447;
+  --white: #ffffff;
+  --dark: #20252b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 18px;
+  background:
+    radial-gradient(circle at top left, #fff0df, transparent 45%),
+    #f8f9fa;
+}
+
+.app-header {
+  width: 100%;
+  max-width: 700px;
+  text-align: center;
+  padding: 30px 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brand-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  color: white;
+  background: var(--orange);
+  border-radius: 16px;
+  font-size: 30px;
+  font-weight: 900;
+}
+
+.brand h1 {
+  font-size: clamp(22px, 5vw, 34px);
+  font-weight: 900;
+  color: var(--dark);
+}
+
+.slogan {
+  margin-top: 12px;
+  color: #666;
+  font-size: 15px;
+}
+
+.welcome {
+  width: 100%;
+  max-width: 620px;
+  margin: 35px auto;
+  padding: 42px 24px;
+  text-align: center;
+  background: white;
+  border-radius: 28px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.07);
+}
+
+.welcome-tag {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 30px;
+  color: var(--green);
+  background: #e8f7ed;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.welcome h2 {
+  margin-top: 25px;
+  font-size: clamp(26px, 6vw, 38px);
+  font-weight: 900;
+}
+
+.welcome > p {
+  margin: 18px auto 25px;
+  max-width: 440px;
+  color: #666;
+  line-height: 1.7;
+}
+
+.play-button {
+  padding: 16px 30px;
+  color: white;
+  background: var(--orange);
+  border-radius: 16px;
+  font-size: 17px;
+  font-weight: 900;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.play-button:hover {
+  background: #df7514;
+  transform: translateY(-2px);
+}
+
+.welcome .welcome-message {
+  margin-top: 20px;
+  color: var(--green);
+  font-weight: 800;
+}
+
+.app-footer {
+  margin-top: auto;
+  padding: 25px 10px;
+  text-align: center;
+  color: #777;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+@media (max-width: 480px) {
+  .app {
+    padding: 12px;
+  }
+
+  .welcome {
+    padding: 35px 20px;
+    margin: 20px auto;
+  }
+
+  .brand h1 {
+    font-size: 23px;
+  }
+  }
+  
